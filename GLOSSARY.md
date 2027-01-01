@@ -10,6 +10,8 @@ _Avoid_: Customer
 **Tutor**: A subject specialist whom a learner can choose for a tutoring session.
 _Avoid_: Robot Tutor when referring to a person
 
+**Best match** (paling cocok): The tutor free soonest among those who teach the chosen subject and level.
+
 **Booking** (pesanan): A learner's reservation of one tutor for a one-hour session, with a subject, topic, time, learning mode, and price. It is unconfirmed until the demo payment is made.
 _Avoid_: Subscription, session
 
