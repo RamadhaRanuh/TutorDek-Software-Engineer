@@ -43,7 +43,7 @@ ${P.robot.length&&m?`<div class="jalan">${btn('keTanya','','Tanya teman')}<a hre
 <form data-form="robot"><label class="fld">Pertanyaanmu<input data-mem="robot" value="${esc(P.tulis.robot||'')}" placeholder="Misalnya: hipotenusa itu apa?" autocomplete="off"></label>${P.err==='robot'?'<p class="err" role="alert">Tulis minimal 3 huruf, ya.</p>':''}<button class="cta">Tanya</button></form></div>`};
 ACT.robot=q=>{P.err='';if(q)return ACT.robotTanya(q);buka_(robot)};
 ACT.robotTanya=q=>{P.robot.push({q,a:cariJawab(q,cur())});P.tulis.robot='';P.err='';buka_(robot);$$('#sh .chat .aku').pop()?.scrollIntoView({block:'start'})};
-ACT.keTanya=()=>{tutup_();hook_.tanya?.();ke('#tanya')};const hook_={};
+ACT.keTanya=()=>{tutup_();hook_.tanya?.();if(!$('#tanya'))go(keM(cur(),S.k?{k:S.k}:{}));ke('#tanya')};const hook_={};
 // questions under a lesson. Writing one needs an account; reading does not.
 const daftarT=m=>P.tanya[m.id]??=(m.contoh?[{id:'c',t:m.contoh[0],n:m.contoh[1],k:m.contoh[2],c:1,b:[{t:m.contoh[3],n:m.contoh[4],k:m.contoh[5],c:1}]}]:[]);
 const CT='<em class="ct">Contoh</em>';
