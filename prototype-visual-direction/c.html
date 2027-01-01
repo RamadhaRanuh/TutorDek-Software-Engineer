@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>PROTOTYPE C: Jadwal</title><link rel="stylesheet" href="base.css"><style>
+:root{--blue:#0763C0;--tint:#E6F1FE;--line:#DDE6F0;--orange:#F17300;--ink:#10243B;--dim:#52667C}
+body{font:400 15px/1.45 Inter,sans-serif;color:var(--ink);background:#fff;padding-bottom:61px;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:Poppins;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 16px;color:#054A91}
+.cta{background:var(--orange);color:#1c0d00;font-weight:600;border-radius:12px;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center}
+.top{padding:10px 16px 14px}h1{font-size:28px;margin-bottom:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;font-weight:600}.chips .on{background:var(--tint);border-color:var(--blue);color:var(--blue)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:14px}.days button{border-radius:12px;padding:7px 0;font-size:13px;color:var(--dim)}.days b{display:block;font:600 18px Poppins;color:var(--ink)}.days .on{background:var(--blue);color:#fff}.days .on b{color:#fff}
+#tutor{border-top:1px solid var(--line)}
+.hrs{display:none}
+.card{padding:16px;border-bottom:1px solid var(--line);display:grid;gap:12px}
+.who{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center}
+.face{width:64px;height:64px;border-radius:16px;background:#BFDDFB;overflow:hidden;position:relative}.face img{position:absolute;left:50%;translate:-50%;bottom:0;height:96%;max-width:none}.face .bella{height:245%;bottom:-155%}.face .dessy{height:210%;bottom:-120%}.face .foto{height:100%;width:100%;object-fit:cover}.face .rizky{height:auto;width:130%;bottom:auto;top:-14%}.face .ulil{object-position:52% 0;height:125%;bottom:-25%}
+.who h3{font-size:17px}.who p{color:var(--dim);font-size:14px}.price{text-align:right}.price b{display:block;font:600 16px Poppins}.price span{font-size:13px;color:var(--dim)}
+.who em{font-style:normal;font-weight:600;color:var(--blue)}
+.jam{display:flex;gap:8px;overflow-x:auto;margin-right:-16px;scrollbar-width:none}.jam button{flex:none;background:var(--tint);color:#054A91;border-radius:10px;min-height:44px;padding:0 14px;font-weight:600}.jam button.on{background:var(--blue);color:#fff}.jam p{line-height:44px;color:var(--dim)}
+section{padding:36px 16px}h2{font-size:22px;margin-bottom:14px}
+#belajar ul{display:grid;gap:8px}#belajar li a{display:grid;grid-template-columns:1fr auto;border:1px solid var(--line);border-radius:14px;padding:14px 16px}#belajar b{font-weight:600;font-size:16px}#belajar span{color:var(--dim);font-size:14px}#belajar span:last-child{grid-row:1/3;grid-column:2;align-self:center;color:var(--blue);font-weight:600}
+.steps{background:#F4F8FD}.steps ol{display:grid;gap:14px}.steps b{display:block;font-size:16px}.steps li{padding-left:16px;border-left:3px solid var(--blue)}
+#bar{position:fixed;inset:auto 0 61px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px #10243b1a;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:8}#bar b{display:block;font:600 16px Poppins}#bar span{font-size:14px;color:var(--dim)}#bar[hidden]{display:none}
+footer{padding:28px 16px 90px;display:grid;gap:8px;font-size:14px;color:var(--dim)}footer .logo{color:#054A91}footer>a:last-child{text-decoration:underline}
+.tabs{background:#fff;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--dim)}.tabs a:first-child{color:var(--blue)}
+@media(min-width:900px){
+ body{padding:0}header{padding:12px max(40px,calc(50% - 643px));border-bottom:1px solid var(--line)}nav.wide{gap:32px;font-weight:600}.auth{gap:20px;align-items:center;font-weight:600}.daftar{background:var(--tint);border-radius:12px;padding:10px 18px}
+ .top{padding:28px max(40px,calc(50% - 643px)) 20px;display:grid;grid-template-columns:1fr 460px;gap:20px 40px;align-items:end}h1{font-size:40px;margin:0;grid-column:1/-1}.chips{margin:0;padding:0}.days{margin:0}
+ #tutor{margin:0 max(40px,calc(50% - 643px));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+ .hrs,.card{display:grid;grid-template-columns:400px 1fr;gap:0;padding:0}.hrs{background:#F4F8FD;color:var(--dim);font-size:13px;font-weight:600;line-height:38px}.hrs>:first-child{padding-left:20px}
+ .hrs div,.jam{display:grid;grid-template-columns:repeat(11,1fr);margin:0;gap:0;text-align:center}.card:last-child{border:0}.who{padding:12px 20px;border-right:1px solid var(--line)}
+ .jam{overflow:visible;align-items:stretch}.jam i,.jam button{border-right:1px solid var(--line);margin:0}.jam i:last-child{border:0}.jam button{border-radius:0;padding:0;font-size:14px;min-height:88px;background:var(--tint)}.jam button:hover{background:#CBE2FB}.jam button.on{background:var(--blue)}
+ #belajar{padding:56px max(40px,calc(50% - 643px)) 40px}h2{font-size:28px}#belajar ul{grid-template-columns:repeat(4,1fr);gap:14px}#belajar li a{padding:20px}
+ .steps{padding:40px max(40px,calc(50% - 643px))}.steps ol{grid-template-columns:repeat(4,1fr)}
+ #bar{position:sticky;inset:auto auto 20px;margin:16px auto 0;width:620px;border:1px solid var(--line);border-radius:18px;padding:12px 12px 12px 20px}
+ footer{grid-template-columns:auto 1fr auto;align-items:center;gap:28px;padding:28px max(40px,calc(50% - 643px))}
+}
+@media(max-width:899px){.jam i{display:none}}
+</style></head><body><script src="data.js"></script><main></main><script>{
+let m='',d=0,sel=['anita',16];
+const J=[9,10,11,12,13,14,15,16,17,18,19];
+$('main').innerHTML=HEAD+`<div class="top"><h1>Ketemu tutor yang bikin kamu paham.</h1><div class="chips">${['Semua',...MAPEL].map(x=>`<button data-m="${x==='Semua'?'':x}">${x}</button>`).join('')}</div><div class="days">${HARI.map((h,i)=>`<button data-d="${i}">${h}<b>${i+2}</b></button>`).join('')}</div></div>
+<div id="tutor"><div class="hrs"><span>Tutor</span><div>${J.map(j=>`<span>${jam(j)}</span>`).join('')}</div></div><div id="cards"></div></div><div id="bar"></div>
+<section id="belajar"><h2>Siapin dulu sebelum sesi</h2><ul>${MATERI.map(x=>`<li><a href="#"><b>${x[0]}</b><span>${x[1]} ${x[2]}</span><span>${x[3]} menit</span></a></li>`).join('')}</ul></section>
+<section class="steps"><h2>Cara pesan</h2><ol>${LANGKAH.map(l=>`<li><b>${l[0]}</b>${l[1]}</li>`).join('')}</ol></section>`+FOOT+TABS;
+const draw=()=>{
+ $$('.chips button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$$('.days button').forEach(b=>b.classList.toggle('on',+b.dataset.d===d));
+ $('#cards').innerHTML=pick(m).map((t,i)=>{const f=free(t,d);return `<article class="card"><div class="who"><div class="face"><img class="${t.id} ${t.cut?'':'foto'}" src="img/${t.id}.webp" alt="Foto ${t.full}"></div><div>${i?'':'<p><em>Paling cocok</em></p>'}<h3>${t.full.split(' ').slice(0,2).join(' ')}</h3><p>${t.mapel} ${t.kelas.join(', ')}</p><p>★ ${t.rating} (${t.ulasan}) · ${t.sesi} sesi</p></div><div class="price"><b>${rp(t.harga)}</b><span>per sesi</span></div></div><div class="jam">${J.map(j=>f.includes(j)?`<button data-t="${t.id}" data-j="${j}" class="${sel&&sel[0]===t.id&&sel[1]===j?'on':''}" aria-label="${t.nama} ${jam(j)}">${jam(j)}</button>`:'<i></i>').join('')}</div></article>`}).join('');
+ const t=sel&&TUTORS.find(t=>t.id===sel[0]);$('#bar').hidden=!t;if(t)$('#bar').innerHTML=`<div><b>${t.nama}, ${HARI[d]} ${d+2} Jan, ${jam(sel[1])}</b><span>${t.mapel}, 1 jam, ${rp(t.harga)}</span></div><button class="cta">Pesan</button>`};
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m!==undefined){m=b.dataset.m;sel=null}else if(b.dataset.d){d=+b.dataset.d;sel=null}else if(b.dataset.t)sel=[b.dataset.t,+b.dataset.j];else return;draw()});
+if(!free(TUTORS[0],0).includes(16))sel=['anita',free(TUTORS[0],0)[0]];draw()}</script></body></html>

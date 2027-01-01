@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>PROTOTYPE B: Buku Tulis</title><link rel="stylesheet" href="base.css"><style>
+:root{--pen:#054A91;--cover:#0763C0;--line:#CFE4FA;--mark:#FFE3A8;--orange:#F17300;--ink:#0B2A4D;--hand:"Patrick Hand",cursive}
+body{font:400 16px/1.5 Poppins,sans-serif;color:var(--ink);background:#fff;padding-bottom:61px}
+h1,h2{font-weight:700;letter-spacing:-.025em;line-height:1.12}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;color:var(--pen);background:#fff;border-bottom:2px solid var(--pen)}
+.cta{background:var(--orange);color:#1c0d00;font-weight:700;border-radius:6px;min-height:52px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center}
+.grid{background:#fff linear-gradient(var(--line) 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)}
+.hero{padding:26px 20px 30px;position:relative}
+h1{font-size:34px}
+.pen{display:inline-block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9Q60 2 110 6T197 5M20 12q80-5 150-3' fill='none' stroke='%23007BFA' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/100% 12px no-repeat;padding-bottom:9px}
+.isi{font-size:25px;line-height:1.85;font-weight:600;margin:16px 0 20px}
+.isi select{appearance:none;border:0;border-bottom:2px solid var(--pen);border-radius:0;background:var(--mark);font:400 29px/1.2 var(--hand);color:var(--pen);padding:0 10px;field-sizing:content;max-width:100%;min-height:44px}
+.hero .cta{width:100%}
+.alt{display:block;text-align:center;font-weight:600;color:var(--pen);text-decoration:underline;text-underline-offset:4px;padding:12px;margin-top:4px}
+.tempel{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.pas{background:#1E7FDE;border:5px solid #fff;box-shadow:0 2px 6px #0b2a4d55;overflow:hidden;aspect-ratio:3/4;position:relative}
+.pas img{position:absolute;left:50%;translate:-50%;bottom:0;max-width:none;height:88%}.pas .bella{height:185%;bottom:-98%}.pas .dessy{height:150%;bottom:-62%}.pas .foto{height:100%;width:100%;object-fit:cover;object-position:50% 15%}.pas .rizky{height:130%;bottom:auto;top:-4%}
+.tempel .pas{width:98px;rotate:-3deg}.tempel .pas:nth-child(2){rotate:2deg;translate:0 8px}.tempel .pas:nth-child(3){rotate:-1deg}
+.kosong{display:grid;place-items:center;background:var(--mark);font:400 90px var(--hand);color:var(--pen)}section{padding:48px 20px}h2{font-size:29px;margin-bottom:22px}
+#cards{display:grid;gap:18px}
+.card{background:var(--cover);border-radius:4px 14px 14px 4px;padding:16px 10px 12px 24px;position:relative;box-shadow:inset 14px 0 0 var(--pen)}
+.label{background:#fff;border-radius:4px;padding:5px}.label>div{border:1.5px solid var(--pen);border-radius:2px;padding:10px;display:grid;grid-template-columns:72px 1fr;gap:4px 10px}
+.card .pas{width:72px;border-width:0;box-shadow:none;align-self:start}
+dl{display:grid;grid-template-columns:auto 1fr;align-content:start}
+dt,dd{border-bottom:1.5px solid var(--line);font-size:13px;line-height:30px;height:31px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}dt{padding-right:8px}dd{font:400 19px/30px var(--hand);color:var(--pen)}
+.kata{grid-column:1/-1;font-size:15px;line-height:1.4;padding-top:8px}
+.bawah{display:flex;align-items:center;justify-content:space-between;color:#fff;padding-top:12px;gap:10px}.bawah b{font-size:19px;display:block;line-height:1.2}.bawah span{font-size:13px}.bawah .cta{min-height:46px;padding:0 22px}
+.best{position:absolute;right:12px;top:-11px;background:var(--mark);color:var(--ink);font:400 18px/1 var(--hand);padding:5px 12px;rotate:2deg;z-index:1}
+#belajar li a{display:flex;align-items:baseline;gap:8px;min-height:48px;line-height:48px;font-weight:600}#belajar li a i{flex:1;border-bottom:2px dotted var(--pen)}#belajar li span{font:400 20px var(--hand);color:var(--pen);white-space:nowrap}
+.steps li{display:grid;grid-template-columns:44px 1fr;padding-bottom:18px}.steps i{width:28px;height:28px;border:2px solid var(--pen);border-radius:4px;position:relative;margin-top:2px}.steps i:after{content:"";position:absolute;left:7px;top:-7px;width:10px;height:22px;border:solid #007BFA;border-width:0 4px 4px 0;rotate:42deg;border-radius:3px}.steps b{display:block;font-size:18px}
+footer{background:var(--pen);color:#fff;padding:32px 20px;display:grid;gap:10px;font-size:14px}footer>a:last-child{text-decoration:underline}
+.tabs{background:#fff;border-top:2px solid var(--pen);font-size:12px;font-weight:600}.tabs a:first-child{background:var(--mark);color:var(--pen)}
+@media(min-width:900px){
+ body{padding:0}header{padding:16px max(40px,calc(50% - 620px))}nav.wide{gap:36px;font-weight:600}.auth{gap:20px;align-items:center;font-weight:600}.daftar{border:2px solid var(--pen);border-radius:6px;padding:8px 20px}
+ .meja{background:var(--cover);padding:36px 40px 44px}.hero{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1fr;padding:0;border-radius:10px;min-height:560px}
+ .hero>div{padding:44px 52px}.hero>div:first-child{border-right:2px solid #9FC4EA;box-shadow:inset -28px 0 28px -28px #0b2a4d55}.hero>div:last-child{box-shadow:inset 28px 0 28px -28px #0b2a4d55}
+ h1{font-size:58px}.isi{font-size:38px;margin:30px 0 34px}.isi select{font-size:44px}.hero .cta{width:auto}.alt{display:inline-block;margin:0 0 0 12px}
+ .tempel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px 24px;margin:0;align-content:center;height:100%;padding:40px 44px!important}.tempel figure{text-align:center}.tempel .pas,.tempel .pas:nth-child(n){width:100%;translate:0;border-width:7px}.tempel figcaption{font:400 23px/1.15 var(--hand);color:var(--pen);margin-top:8px}.tempel figure:nth-child(even){rotate:2deg}
+ section{padding:80px max(40px,calc(50% - 620px))}h2{font-size:44px;margin-bottom:34px}#cards{grid-template-columns:repeat(3,1fr);gap:26px}
+ .dua{display:grid;grid-template-columns:1.3fr 1fr;padding:0 max(40px,calc(50% - 620px))}.dua section:first-child{padding:80px 60px 80px 0}.dua section:last-child{padding:80px 0 80px 60px;border-left:2px solid #9FC4EA}#belajar li a{font-size:20px;min-height:72px;line-height:72px}
+ footer{grid-template-columns:auto 1fr auto;align-items:center;gap:32px;padding:36px max(40px,calc(50% - 620px))}
+}
+@media(max-width:899px){.tempel figcaption,.tempel figure:nth-child(n+4){display:none}.tempel figure{display:contents}}
+</style></head><body><script src="data.js"></script><main></main><script>{
+const pas=t=>`<div class="pas"><img class="${t.id} ${t.cut?'':'foto'}" src="img/${t.id}.webp" alt="Foto ${t.full}"></div>`;
+const card=(t,i)=>`<article class="card">${i?'':'<span class="best">paling cocok!</span>'}<div class="label"><div>${pas(t)}<dl><dt>Nama</dt><dd>${t.full.split(' ').slice(0,2).join(' ')}</dd><dt>Mapel</dt><dd>${t.mapel}</dd><dt>Kelas</dt><dd>${t.kelas.join(', ')}</dd><dt>Kosong</dt><dd>${next(t)}</dd></dl><p class="kata">${t.kata}</p></div></div><div class="bawah"><span><b>${rp(t.harga)}</b>★ ${t.rating} (${t.ulasan}), ${t.sesi} sesi</span><button class="cta">Pesan</button></div></article>`;
+$('main').innerHTML=HEAD+`<div class="meja"><div class="hero grid"><div><h1>Ketemu tutor yang bikin kamu <span class="pen">paham.</span></h1><p class="isi">Aku mau belajar <select id="m" aria-label="Mata pelajaran">${opts(MAPEL)}</select> kelas <select id="k" aria-label="Kelas">${opts(['SMP','SMA'],'SMA')}</select> mulai <select aria-label="Hari"><option>besok</option><option>minggu ini</option><option>kapan saja</option></select></p><a class="cta" href="#tutor">Cari tutor</a><a class="alt" href="#">Pilihkan untukku</a></div><div class="tempel">${TUTORS.map(t=>`<figure>${pas(t)}<figcaption>${t.nama},<br>${t.mapel}</figcaption></figure>`).join('')}<figure><div class="pas kosong">?</div><figcaption>Bingung?<br>Kami pilihkan</figcaption></figure></div></div></div>
+<section id="tutor"><h2>Tutor buat kamu</h2><div id="cards"></div></section>
+<div class="dua grid"><section id="belajar"><h2>Daftar isi minggu ini</h2><ul>${MATERI.map(m=>`<li><a href="#">${m[0]}<i></i><span>${m[3]} menit</span></a></li>`).join('')}</ul></section>
+<section class="steps"><h2>Cara pesan</h2><ol>${LANGKAH.map(l=>`<li><i></i><div><b>${l[0]}</b>${l[1]}</div></li>`).join('')}</ol></section></div>`+FOOT+TABS;
+const draw=()=>{const a=pick($('#m').value,$('#k').value);$('#cards').innerHTML=[...a,...TUTORS.filter(t=>!a.includes(t))].map(card).join('')};
+$('#m').onchange=$('#k').onchange=draw;draw()}</script></body></html>

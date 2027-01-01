@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>PROTOTYPE A: Poster</title><link rel="stylesheet" href="base.css"><style>
+:root{--blue:#0763C0;--deep:#062F5E;--sky:#C9E3FD;--peach:#FFDDBD;--orange:#F17300;--ink:#062F5E}
+body{font:400 16px/1.5 Poppins,sans-serif;color:var(--ink);background:#fff;padding-bottom:61px}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1}
+header{background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 20px}
+.cta{background:var(--orange);color:#1c0d00;font-weight:700;border-radius:99px;min-height:56px;padding:0 28px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.hero{background:var(--blue);color:#fff;padding:14px 20px 0;overflow:hidden;position:relative}
+h1{font-size:clamp(41px,11.9vw,54px)}
+.pick{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:20px}
+.pick select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23062F5E' stroke-width='2'/%3E%3C/svg%3E") right 18px center/12px no-repeat;color:var(--ink);border:0;border-radius:99px;min-height:52px;padding:0 20px;font-weight:600}
+.pick .cta{grid-column:1/-1}
+.crew{display:flex;justify-content:center;align-items:flex-end;height:270px;margin:16px -20px 0}
+.crew img{height:232px;max-width:none}.crew img:nth-child(2){height:270px;margin:0 -46px;z-index:1}
+section{padding:56px 20px}
+h2{font-size:33px;margin-bottom:24px}
+#tutor{padding-right:0;padding-left:0}#tutor h2{padding:0 20px}
+#cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 4px;scroll-padding:20px;scrollbar-width:none}
+.card{flex:0 0 300px;scroll-snap-align:start;border-radius:28px;overflow:hidden;background:var(--sky);display:flex;flex-direction:column;position:relative}
+.card:nth-child(3n+2){background:var(--peach)}.card:nth-child(3n){background:var(--blue)}
+.card .top{height:330px;position:relative;padding:20px;overflow:hidden}.card .top img.bella{height:430px;bottom:-190px}.card .top img.dessy{height:310px;bottom:-72px}
+.card h3{font-size:46px;position:relative}.card .top p{font-weight:600;position:relative;margin-top:4px}
+.card:nth-child(3n) .top,.card.foto .top{color:#fff}
+.card .top img{position:absolute;bottom:0;left:50%;translate:-50%;height:236px;max-width:none}
+.card.foto .top img{inset:0;translate:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.card.foto .top:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#062F5Ecc,#062F5E00 50%)}.card.foto h3,.card.foto .top p{z-index:2}
+.info{background:#fff;margin:0 8px 8px;border-radius:22px;padding:16px;display:grid;gap:12px;flex:1;position:relative;align-content:space-between}
+.info .q{font-weight:600;line-height:1.35}
+.fact{display:flex;justify-content:space-between;gap:8px;font-size:14px}.fact b{font-weight:700;font-size:18px;display:block}
+.fact>:last-child{text-align:right}
+.info .cta{min-height:48px;width:100%}
+.best{position:absolute;right:16px;top:20px;z-index:3;background:#fff;color:var(--ink);font-weight:700;font-size:13px;border-radius:99px;padding:5px 12px}
+#belajar{background:var(--sky);padding-bottom:0;overflow:hidden;position:relative}
+#belajar li a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-top:2px solid var(--ink)}
+#belajar li b{font-weight:700;font-size:23px;line-height:1.15;letter-spacing:-.02em}#belajar li span{font-size:14px;white-space:nowrap}
+#belajar img{height:330px;margin:16px 0 -60px -20px;transform:scaleX(-1)}
+.steps ol{display:grid;gap:24px}.steps li{display:grid;grid-template-columns:64px 1fr;align-items:center}.steps i{font:800 64px/1 Poppins;color:var(--blue);letter-spacing:-.05em}.steps b{font-size:20px;display:block;line-height:1.2}
+.pilih{background:var(--peach);border-radius:28px;padding:24px;margin-top:36px;display:grid;gap:16px}.pilih b{font-size:26px;line-height:1.1;letter-spacing:-.02em}.pilih .cta{background:var(--ink);color:#fff}
+footer{background:var(--deep);color:#fff;padding:36px 20px;display:grid;gap:10px;font-size:14px}footer>a:last-child{text-decoration:underline}
+.tabs{background:#fff;font-size:12px;font-weight:600;border-radius:22px 22px 0 0;box-shadow:0 -2px 16px #062f5e22}.tabs a:first-child{color:var(--blue)}
+@media(min-width:900px){
+ body{padding:0}header{padding:18px 64px}nav.wide{gap:36px;font-weight:600}.auth{gap:20px;align-items:center;font-weight:600}.daftar{background:#fff;color:var(--ink);border-radius:99px;padding:10px 22px}
+ .hero{height:612px;padding:44px 64px}h1{font-size:clamp(60px,5.8vw,84px);width:50%}
+ .pick{width:min(540px,44vw);background:#fff;border-radius:99px;padding:8px;grid-template-columns:1.3fr .8fr auto;margin-top:40px}.pick .cta{grid-column:auto}
+ .crew{position:absolute;right:max(16px,calc(50% - 660px));bottom:0;height:580px;margin:0}.crew img{height:min(370px,27vw)}.crew img:nth-child(2){height:min(560px,41vw);margin:0 min(84px,6.1vw) 0 max(-84px,-6.1vw);margin-right:max(-84px,-6.1vw)}
+ section,#tutor{padding:96px max(64px,calc(50% - 619px))}h2,#tutor h2{font-size:64px;padding:0;margin-bottom:40px}
+ #cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0;overflow:visible}
+ .card:first-child:not(:only-child){grid-column:span 2;flex-direction:row}.card:first-child:not(:only-child) .top{flex:1.3;height:auto}.card:first-child:not(:only-child) .top img{height:82%}.card:first-child:not(:only-child) h3{font-size:72px}.card:first-child:not(:only-child) .best{right:auto;left:20px;top:132px}.card:first-child:not(:only-child) .info{grid-template-rows:1fr auto auto;margin:8px 8px 8px 0;flex:1;padding:24px}.card:first-child:not(:only-child) .q{font-size:24px}
+ #belajar{display:grid;grid-template-columns:1fr 1.5fr;column-gap:64px}#belajar h2{grid-column:1}#belajar ul{grid-column:2;grid-row:1/3;padding-bottom:96px;min-height:460px}#belajar img{position:absolute;left:0;bottom:-120px;height:420px;margin:0}#belajar li b{font-size:38px}#belajar li a{padding:22px 0}
+ .steps ol{grid-template-columns:repeat(4,1fr)}.steps li{display:block}.steps i{font-size:120px}.pilih{grid-template-columns:1fr auto;align-items:center;padding:36px 40px}.pilih b{font-size:36px}
+ footer{grid-template-columns:auto 1fr auto;padding:40px 64px;align-items:center;gap:32px}
+}
+</style></head><body><script src="data.js"></script><main></main><script>{
+const card=(t,i)=>`<article class="card ${t.cut?'':'foto'}">${i?'':'<span class="best">Paling cocok</span>'}<div class="top"><h3>${t.nama}</h3><p>${t.mapel} ${t.kelas.join(', ')}</p><img class="${t.id}" src="img/${t.id}.webp" alt="Foto ${t.full}"></div><div class="info"><p class="q">${t.kata}</p><div class="fact"><span><b>★ ${t.rating}</b>${t.ulasan} ulasan, ${t.sesi} sesi</span><span><b>${rp(t.harga)}</b>per sesi</span></div><button class="cta">Pesan ${next(t).toLowerCase()}</button></div></article>`;
+$('main').innerHTML=HEAD+`<div class="hero"><h1>Ketemu tutor yang bikin kamu paham.</h1><div class="pick"><select id="m" aria-label="Mata pelajaran">${opts(MAPEL)}</select><select id="k" aria-label="Kelas">${opts(['SMP','SMA'],'SMA')}</select><a class="cta" href="#tutor">Cari tutor</a></div><div class="crew"><img src="img/dessy.webp" alt=""><img src="img/bella.webp" alt=""><img src="img/anita.webp" alt=""></div></div>
+<section id="tutor"><h2>Kenalan dulu, yuk</h2><div id="cards"></div></section>
+<section id="belajar"><h2>Belajar sebelum sesi</h2><ul>${MATERI.map(m=>`<li><a href="#"><b>${m[0]}</b><span>${m[3]} menit</span></a></li>`).join('')}</ul><img src="img/siswa.webp" alt=""></section>
+<section class="steps"><h2>Empat langkah, beres</h2><ol>${LANGKAH.map((l,i)=>`<li><i>${i+1}</i><div><b>${l[0]}</b>${l[1]}</div></li>`).join('')}</ol><div class="pilih"><b>Bingung pilih yang mana?</b><a class="cta" href="#">Pilihkan untukku</a></div></section>`+FOOT+TABS;
+const draw=()=>{const a=pick($('#m').value,$('#k').value),r=[...a,...TUTORS.filter(t=>!a.includes(t))];$('#cards').innerHTML=r.map(card).join('');$('#cards').scrollLeft=0};
+$('#m').onchange=$('#k').onchange=draw;draw()}</script></body></html>
