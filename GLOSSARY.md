@@ -19,8 +19,8 @@ _Avoid_: Booking, class
 **Login session**: The period during which a learner stays signed in.
 _Avoid_: Session
 
-**Study package**: A collection of lessons and practice activities that a learner can add to their learning plan.
-_Avoid_: Booking
+**Collection** (koleksi): A free, named group of lessons that a learner can save to Belajar.
+_Avoid_: Study package, paket berlangganan
 
 **Learning assistant**: A helper that retrieves explanations from TutorDek's learning materials.
 _Avoid_: Human tutor
@@ -30,6 +30,12 @@ _Avoid_: BrainBoost, quiz
 
 **TryOut**: A longer test that mixes questions from several lessons at one school level.
 _Avoid_: Practice
+
+**Review** (ulasan): A star rating and comment about a tutor, written by a learner after a completed session.
+_Avoid_: Testimonial
+
+**Sample review** (ulasan contoh): A review written for the demo rather than by a learner, and always labelled as an example.
+_Avoid_: Testimonial, real review
 
 **Chat**: Messages a learner writes to the tutor of one of their sessions.
 _Avoid_: Pesan (in the interface, "pesan" always means to book)
