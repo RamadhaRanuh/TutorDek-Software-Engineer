@@ -10,8 +10,14 @@ _Avoid_: Customer
 **Tutor**: A subject specialist whom a learner can choose for a tutoring session.
 _Avoid_: Robot Tutor when referring to a person
 
-**Booking**: A learner's reservation of one tutor for a one-hour session, with a subject, topic, time, and learning mode.
-_Avoid_: Subscription
+**Booking** (pesanan): A learner's reservation of one tutor for a one-hour session, with a subject, topic, time, learning mode, and price. It is unconfirmed until the demo payment is made.
+_Avoid_: Subscription, session
+
+**Session** (sesi): The one-hour meeting between a learner and a tutor that a confirmed booking creates. Each booking creates at most one session.
+_Avoid_: Booking, class
+
+**Login session**: The period during which a learner stays signed in.
+_Avoid_: Session
 
 **Study package**: A collection of lessons and practice activities that a learner can add to their learning plan.
 _Avoid_: Booking
@@ -19,6 +25,16 @@ _Avoid_: Booking
 **Learning assistant**: A helper that retrieves explanations from TutorDek's learning materials.
 _Avoid_: Human tutor
 
-**BrainBoost**: A short practice exercise with feedback and a recorded result.
+**Practice** (latihan): The short set of questions that belongs to one lesson, with feedback and a score.
+_Avoid_: BrainBoost, quiz
 
-**Study room**: The workspace for a booked session, with session details, notes, and a drawing board.
+**TryOut**: A longer test that mixes questions from several lessons at one school level.
+_Avoid_: Practice
+
+**Chat**: Messages a learner writes to the tutor of one of their sessions.
+_Avoid_: Pesan (in the interface, "pesan" always means to book)
+
+**Lesson question** (tanya): A question a learner posts under one lesson, with replies from other learners.
+_Avoid_: Forum post
+
+**Study room**: The workspace for one session, with session details, notes, and a drawing board.
