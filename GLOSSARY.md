@@ -45,4 +45,4 @@ _Avoid_: Pesan (in the interface, "pesan" always means to book)
 **Lesson question** (tanya): A question a learner posts under one lesson, with replies from other learners.
 _Avoid_: Forum post
 
-**Study room**: The workspace for one session, with session details, notes, and a drawing board.
+**Study room**: The workspace for one session, with session details, notes, and chat.
