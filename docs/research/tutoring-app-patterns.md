@@ -17,7 +17,7 @@ Pages were read as text, not screenshots. Element order is the order in the page
 These are recommendations [Inference], each resting on the evidence in the linked section.
 
 1. **Keep the three destinations visible in a bottom bar.** NN/g advises showing navigation as visible links when there are four or fewer. ([Navigation](#navigation))
-2. **Tutor card, in this order:** photo and name; subject and level; rating with review count; sessions taught; one-line pitch; price per 1-hour session; next free time; one button, `Pilih jadwal`. Everything except next free time and level has a direct precedent. ([Cards](#tutor-cards))
+2. **Tutor card, in this order:** photo and name; subject and level; rating with review count; sessions taught; one-line pitch; price per 1-hour session; next free time; one button, `Pilih jadwal`. Everything except next free time appears on at least one card studied. ([Cards](#tutor-cards))
 3. **Show subject, level and time as filters up front;** put the rest behind `Filter`. Keep applied filters visible above the results. ([Search](#search-and-filters))
 4. **Tutor profile order:** identity and proof, short intro, reviews, times, background, specialities. Keep price and the booking button reachable throughout. ([Profile](#tutor-profile))
 5. **Four booking decisions at most:** subject and level, tutor, time, confirm. Starting from a tutor card skips the first two. TutorDek can drop the duration step that Preply and italki need, because every session is one hour. ([Booking](#booking-and-choosing-a-time))
