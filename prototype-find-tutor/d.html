@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>PROTOTYPE D: agreed mix</title><link rel="stylesheet" href="base.css">
+<!-- The agreed mix: B's list for browsing, A's poster profile with reviews moved up, soonest free first. -->
+<style id="sb">
+/* B: judge by facts side by side. Compact rows; desktop keeps the list and opens the tutor beside it. */
+.top{background:var(--sky);padding:16px var(--m);display:grid;gap:12px}.top .search{min-height:48px}
+.sc{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--m)*-1);padding:0 var(--m);scrollbar-width:none}.sc .chips{flex-wrap:nowrap}.top .chips button{background:#fff}
+.lv{display:flex;gap:8px;justify-content:space-between}.lv .chips button{padding:0 14px}.lv .fbtn{min-height:44px;padding:0 14px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px var(--m) 12px}.hd h1{font-size:23px;font-weight:700;letter-spacing:-.02em}.hd select{width:auto;min-height:44px;background-color:var(--sky);font-size:14px;padding:0 36px 0 16px;background-position:right 14px center}
+.pad{padding:0 var(--m) 12px;display:grid;gap:12px}
+.rows{padding:0 var(--m) 48px}.row{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:14px 0;border-top:2px solid var(--ink);position:relative}
+.fc{position:relative;border-radius:22px;min-height:128px;align-self:stretch;max-height:150px}.row h2{font-size:23px}.row .l1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.row .mp{font-weight:600;font-size:14px;margin-top:2px}.row .pr{font-weight:700;font-size:18px}.row .star{font-size:14px;display:block;margin-top:2px}.row .star b{font-size:16px}
+.row .go:after{content:"";position:absolute;inset:0}.hrs{display:flex;gap:5px;align-items:center;margin-top:8px;font-size:14px;position:relative;z-index:1;pointer-events:none}.hrs a{background:var(--sky);border-radius:99px;min-height:44px;padding:0 8px;flex:none;display:grid;place-items:center;font-weight:600;pointer-events:auto}
+.pv{display:none}
+.ph1{display:grid;grid-template-columns:128px 1fr;gap:16px;padding:20px var(--m);align-items:end}.ph1 .fc{min-height:150px}.ph1 h1{font-size:40px}.ph1 p{font-weight:600;margin-top:4px}
+.stat{display:grid;grid-template-columns:.85fr 1.2fr 1fr;margin:0 var(--m);border-block:2px solid var(--ink)}.stat div{padding:12px 0 12px 12px}.stat div:first-child{padding-left:0}.stat b{display:block;font-size:18px;white-space:nowrap;font-weight:700;line-height:1.2}.stat div+div{border-left:2px solid var(--ink)}
+.bd{padding:32px var(--m) 56px;display:grid;gap:44px}.bd h2{margin-bottom:14px}.bars{display:grid;gap:4px;margin-bottom:16px;font-size:14px}.bars div{display:grid;grid-template-columns:28px 1fr 16px;gap:10px;align-items:center}.bars i{height:12px;border-radius:9px;background:var(--sky);overflow:hidden}.bars i u{display:block;height:100%;background:var(--blue)}
+.dot li{padding:10px 0;border-top:2px solid}.q{font-weight:600;font-size:20px;line-height:1.3;margin-bottom:8px}.fb{margin-top:10px}
+@media(min-width:900px){.top{grid-template-columns:250px 1fr auto;align-items:center;padding-block:20px}.sc{margin:0;padding:0}.lv{gap:12px}.top .chips button{padding:0 13px}.sc{gap:6px}.sc .chips,.lv .chips{gap:6px}.hrs a{padding:0 13px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;padding:0 var(--m) 72px;align-items:start}.split .hd{padding-inline:0}.split .rows,.split .pad{padding-inline:0}
+.row{grid-template-columns:112px 1fr;padding:14px;margin-inline:-14px;border:0;border-radius:28px}.row+.row{margin-top:4px}.row.on{background:var(--sky)}.row.on .hrs a{background:#fff}.row h2{font-size:28px}
+.pv{display:block;position:sticky;top:20px;margin-top:20px;border-radius:28px;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:none}.pv .big{position:relative;height:210px;padding:24px;overflow:hidden;border-radius:28px 28px 0 0}.pv .big h2{font-size:72px;position:relative;z-index:2}.pv .big p{font-weight:600;position:relative;z-index:2}.pv .big.foto{color:#fff}.big.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#062F5Ed9,#062F5E00 70%);z-index:1}.pv .big .ph{left:36%}.pv .big.foto .ph{left:0}
+.pv .in{background:#fff;color:var(--ink);border-radius:22px;margin:0 8px 8px;padding:24px;display:grid;gap:18px;position:relative}.pv .cta{width:100%}.pv .ln{display:flex;justify-content:space-between;align-items:baseline}.pv .full-l{font-weight:700;text-decoration:underline;text-align:center;padding:8px}
+.ph1{grid-template-columns:220px 1fr;padding-block:48px 32px;gap:32px}.ph1 .fc{min-height:240px}.ph1 h1{font-size:96px}.ph1 p{font-size:20px}.stat b{font-size:33px}.stat div{padding:20px 0 20px 24px}.bd{grid-template-columns:1.2fr 1fr;gap:56px 80px;padding-block:56px 96px}.bd .rv{grid-row:1/5}.only-d{display:block!important}}
+.only-d{display:none}
+.row .best{display:inline-block;background:var(--peach);font-weight:700;font-size:14px;border-radius:99px;padding:2px 12px;margin-bottom:6px}</style><style id="sa">
+/* A: judge by face and voice. One big poster per tutor. */
+.top{background:var(--blue);padding:14px var(--m) 24px;display:grid;gap:8px}.top h1{color:#fff;font-size:43px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:8px}.sr{display:grid;grid-template-columns:1fr auto;gap:8px}.sr .fbtn span{display:none}.sr .fbtn{padding:0 14px}
+.res{padding:28px var(--m) 56px;display:grid;gap:16px}.cards{display:grid;gap:12px}
+.card{border-radius:28px;display:flex;flex-direction:column;position:relative}
+.pic{display:block;height:330px;position:relative;border-radius:28px 28px 0 0;padding:20px;overflow:hidden}.pic .ph{border-radius:0}.card h3{font-size:46px}.pic>h3,.pic>p{position:relative;z-index:2}.pic>p{font-weight:600;margin-top:4px}
+.foto .pic:after,.hero.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(#062F5Ed9,#062F5E00 55%);z-index:1}.foto .pic{color:#fff}
+.best{display:inline-block;background:#fff;color:var(--ink);font-weight:700;font-size:14px;border-radius:99px;padding:4px 12px;margin-top:10px;position:relative;z-index:2}
+.info{background:#fff;color:var(--ink);margin:0 8px 8px;border-radius:22px;padding:16px;display:grid;gap:12px;flex:1;align-content:space-between;position:relative;z-index:2}.info q,.q{font-weight:600;line-height:1.35;quotes:none}
+.fact{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.info .cta{min-height:48px;padding:0 12px}
+.hero{position:relative;height:440px;overflow:hidden;padding:20px var(--m)}.hero h1{font-size:72px;position:relative;z-index:2}.hero p{position:relative;z-index:2;font-weight:600}.hero.foto{color:#fff}
+.say{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}.body{padding:32px var(--m) 56px;display:grid;gap:48px}.body h2{margin-bottom:16px}.sec>p{max-width:60ch}
+.ajar li{font-size:20px;font-weight:700;line-height:1.25;padding:14px 0;border-top:2px solid}.mat li{padding:10px 0;border-top:2px solid}.facts{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}
+.side{display:none}
+@media(min-width:900px){.top{grid-template-columns:1fr 1fr;padding-block:32px 48px;align-items:end;gap:20px 12px}.top h1{font-size:79px;grid-column:1/-1;margin:0}.sr{order:2}.sr .fbtn span{display:inline}.sr .fbtn{padding:0 22px}
+.res{padding-block:48px 96px;gap:24px}.cards{grid-template-columns:repeat(3,1fr);gap:20px}.card.lead{grid-column:span 2;flex-direction:row}.lead .pic{flex:1.2;height:470px;border-radius:28px 0 0 28px}.lead h3{font-size:72px}.lead .info{flex:1;margin:8px 8px 8px 0;padding:24px;grid-template-rows:1fr auto auto}.lead .q{font-size:26px;line-height:1.25}
+.hero{height:560px;padding-top:48px}.hero h1{font-size:150px}.hero p{font-size:20px}.hero .ph{left:38%}.hero.foto .ph{left:0}
+.hero .say{position:absolute;bottom:56px;left:var(--m);width:min(460px,36vw);font-size:40px;font-weight:800}.body .say{display:none}
+.body{grid-template-columns:1fr 400px;column-gap:80px;padding-block:72px 96px}.main{display:grid;gap:72px}.side{display:block}.panel{position:sticky;top:24px;background:var(--sky);border-radius:28px;padding:24px;display:grid;gap:20px}.panel .slots button,.panel .days button{background:#fff}.panel .cta{width:100%}.body .jd{display:none}}
+@media(max-width:899px){.hero .say{display:none}.main{display:grid;gap:48px}}
+</style></head><body><script src="data.js"></script><script>
+$(S.tutor?'#sb':'#sa').remove();
+ord.cocok=(a,b)=>ord.cepat(a,b)||b.rating-a.rating;
+
+const hrs=t=>{const a=times(t).length?times(t):[t.next],d=a[0][0],h=a.filter(x=>x[0]===d).slice(0,3);return`<div class="hrs"><span>${d?HARI[d][3]:'Besok'}</span>${h.map(x=>`<a href="${href({tutor:t.id,pilih:x.join('-')})}">${jam(x[1])}</a>`).join('')}</div>`};
+const wide=matchMedia('(min-width:900px)');wide.onchange=()=>draw();
+const row=(t,on,best)=>`<article class="row ${on?'on':''}"><div class="fc ${t.w}">${face(t,.56,.5)}</div><div>${best?'<span class="best">Paling cocok</span>':''}<div class="l1"><h2><a class="go" ${wide.matches?`data-sel="${t.id}"`:''} href="${href({tutor:t.id})}">${t.nama}</a></h2><span class="pr">${rp(t.harga)}</span></div><p class="mp">${t.mapel} ${t.kelas.join(', ')}</p>${star(t)}${hrs(t)}</div></article>`;
+run(t=>{if(t){const at=chosen(t);return HEAD()+`<div class="hero ${t.w} ${t.cut?'':'foto'}"><h1>${t.nama}</h1><p>${t.mapel} ${t.kelas.join(', ')}</p><p class="say">${t.kata}</p>${poster(t,.32,.58)}</div>
+<div class="body"><div class="main"><section class="sec"><p class="say" style="margin-bottom:16px">${t.kata}</p><p style="font-size:18px">${t.kenal}</p><div class="facts">${star(t)}<span>${t.th} tahun mengajar</span><span>${t.studi}</span><span>${cara(t)}</span></div></section>
+<section><h2>Kata mereka</h2>${ulas(t)}</section><section class="jd"><h2>Kapan kosong?</h2>${jadwal(t)}</section><section><h2>Cara ngajar</h2><ul class="ajar">${t.ajar.map(x=>`<li>${x}</li>`).join('')}</ul></section><section><h2>Bisa bantu di</h2><ul class="mat">${materi(t).map(m=>`<li><a href="#"><b>${m[0]}</b> ${m[2]}</a></li>`).join('')}</ul></section></div>
+<aside class="side"><div class="panel"><div class="fact">${star(t)}<span class="price"><b>${rp(t.harga)}</b> <small>per sesi</small></span></div><div>${jadwal(t)}</div>${pesan(t,at)}</div></aside></div>`+FOOT+`<div class="book"><span class="price"><b>${rp(t.harga)}</b><small>per sesi</small></span>${pesan(t,at)}</div>`+TABS}
+const c=cari(),L=c.list.length?c.list:c.near,s=L.find(x=>x.id===S.sel)||L[0],at=chosen(s),best=S.mapel&&S.jenjang&&c.list.length>1;
+return HEAD()+`<div class="top">${searchBox()}<div class="sc">${chips('mapel',MAPEL.map(m=>[m,m]))}</div><div class="lv">${chips('jenjang',JENJANG.map(m=>[m,m]))}${filterBtn()}</div></div>
+<div class="split"><div><div class="hd"><h1>${c.list.length?judul(L.length):c.why}</h1></div><div class="pad">${c.list.length?'':'<p>Coba yang ini, paling dekat sama pilihanmu:</p>'}${applied(c.list.length?['q','hari','waktu','cara']:undefined)}${materiLink(c.materi)}</div><div class="rows">${L.map(t=>row(t,t===s,best&&t===L[0])).join('')}</div></div>
+<aside class="pv ${s.w}"><div class="big ${s.w} ${s.cut?'':'foto'}"><h2>${s.nama}</h2><p>${s.mapel} ${s.kelas.join(', ')}</p>${poster(s,.42,.5)}</div><div class="in"><p class="q" style="margin:0">${s.kata}</p><p>${s.kenal}</p><div class="ln">${star(s)}<span class="price"><b>${rp(s.harga)}</b> <small>per sesi</small></span></div><div>${jadwal(s)}</div>${pesan(s,at)}<a class="full-l" href="${href({tutor:s.id})}">Lihat profil dan ulasan</a></div></aside></div>`+FOOT+TABS})
+</script></body></html>
