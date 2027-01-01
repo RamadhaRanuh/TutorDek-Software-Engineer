@@ -1,4 +1,4 @@
-// PROTOTYPE check: clicks every path of every variant in real Chromium, phone and desktop. Run: node check.cjs [A|B|C]
+// PROTOTYPE check: clicks every path of every variant in real Chromium, phone and desktop. Run: node check.cjs [A|B|C|D]
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),{pathToFileURL}=require('url');
 const root=path.join(__dirname,'..'),base=pathToFileURL(root).href+'/',out=path.join(__dirname,'shots');fs.mkdirSync(out,{recursive:true});
 const only=process.argv[2];let n=0,bad=[];
@@ -17,12 +17,12 @@ const look=async(p,f,name,shot=true)=>{await p.waitForTimeout(120);const r=await
 const full=async(p,name)=>p.screenshot({path:path.join(out,`${p.tag}-${name}-full.png`),fullPage:true});
 const has=async(f,t,m)=>ok(await f.getByText(t).filter({visible:true}).first().waitFor({timeout:1500}).then(()=>true,()=>false),`${m}: missing "${t}"`);
 const vis=(f,s)=>f.locator(s).filter({visible:true}).first();
-for(const v of ['A','B','C'].filter(x=>!only||x===only))for(const d of ['p','d']){console.log(v,d);const L=v.toLowerCase();let p=await make(d,v);const u=(k,h='sesi',x='')=>base+`${L}.html?kasus=${k}${x}#/${h}`;
+for(const v of ['A','B','C','D'].filter(x=>!only||x===only))for(const d of ['p','d']){console.log(v,d);const L=v.toLowerCase();let p=await make(d,v);const u=(k,h='sesi',x='')=>base+`${L}.html?kasus=${k}${x}#/${h}`;
  const go=async(k,h,x)=>{await p.goto('about:blank');await p.goto(u(k,h,x));await p.evaluate(()=>document.fonts.ready)};
  const room=async w=>p.evaluate(w=>postMessage({waktu:w},'*'),w);
- const tab=async t=>{if(v==='B')await vis(p,`[data-tab=${t}]`).click()};
- const chatIn=async()=>{if(v==='B')await tab('chat');if(v==='C'&&d==='p')await vis(p,'[data-sb=chat]').click()};
- const infoIn=async()=>{if(v==='B')await tab('sesi');if(v==='C'&&d==='p')await vis(p,'[data-sb=info]').click()};
+ const tab=async t=>{if(v==='B'||v==='D')await vis(p,`[data-tab=${t}]`).click()};
+ const chatIn=async()=>{await tab('chat');if(v==='C'&&d==='p')await vis(p,'[data-sb=chat]').click()};
+ const infoIn=async()=>{await tab('sesi');if(v==='C'&&d==='p')await vis(p,'[data-sb=info]').click()};
  const shut=async()=>{if(await p.locator('#sh[open]').count())await p.locator('#sh .x').click()};
  // overview states
  for(const k of ['kosong','tunda','besok','jalan','selesai','campur','contoh','tamu','batal']){await go(k);await look(p,p,'ov-'+k);if(['campur','kosong','contoh'].includes(k))await full(p,'ov-'+k)}
@@ -45,11 +45,11 @@ for(const v of ['A','B','C'].filter(x=>!only||x===only))for(const d of ['p','d']
  const board=async()=>{if(v==='B')await tab('papan');if(v==='C')await p.locator('[data-alat=gambar]').click();const c=vis(p,'canvas');await c.scrollIntoViewIfNeeded();const b=await c.boundingBox();ok(b.height>150,`${p.tag} board height ${b.height}`);await p.locator('[data-warna="1"]').click();await p.mouse.move(b.x+40,b.y+40);await p.mouse.down();for(let i=1;i<=20;i++)await p.mouse.move(b.x+40+i*10,b.y+40+Math.pow(i-10,2));await p.mouse.up();
   const ink=()=>p.evaluate(()=>{const c=[...document.querySelectorAll('canvas')].find(c=>c.clientWidth);return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(x=>x)});ok(await ink(),p.tag+' drew');await look(p,p,'rm-papan');
   await p.locator('[data-bersih]').click();ok(!await ink(),p.tag+' cleared');await p.locator('[data-urung]').click();ok(await ink(),p.tag+' clear undone');await p.locator('[data-urung]').click();ok(!await ink(),p.tag+' stroke undone');await p.locator('[data-urung]').click()};
- if(v!=='A')await board();else ok(!await p.locator('canvas').count(),'A has no board');
+ if(v==='B'||v==='C')await board();else ok(!await p.locator('canvas,[data-tab=papan]').count(),v+' has no board');
  await infoIn();await look(p,p,'rm-intip-info');await vis(p,'[data-keluar]').click();await infoIn();ok(await vis(p,'[data-intip]').isVisible(),p.tag+' left early look');await shut();
  await tab('catatan');ok((await p.evaluate(()=>D.L[0].catatan)).startsWith('a > 0'),p.tag+' notes kept');
  // board switched off
- if(v!=='A'){await go('besok','sesi/k7f2','&papan=0');ok(!await p.locator('[data-tab=papan],[data-alat]').count(),p.tag+' board off');await look(p,p,'rm-tanpa-papan');await room('jalan');await p.waitForTimeout(100);await look(p,p,'rm-jalan-tanpa-papan')}
+ if(v==='B'||v==='C'){await go('besok','sesi/k7f2','&papan=0');ok(!await p.locator('[data-tab=papan],[data-alat]').count(),p.tag+' board off');await look(p,p,'rm-tanpa-papan');await room('jalan');await p.waitForTimeout(100);await look(p,p,'rm-jalan-tanpa-papan')}
  // clock: before, during, after
  await go('besok','sesi/k7f2');await room('jalan');await has(p,/Simulasi/,p.tag);await look(p,p,'rm-jalan');await full(p,'rm-jalan');await infoIn();ok(!await p.locator('[data-batal]').filter({visible:true}).count(),p.tag+' no cancel while running');await vis(p,'a.lnk[href="#/sesi"]').click();await p.waitForFunction(()=>location.hash==='#/sesi');await has(p,/Masuk ruang sesi|Lagi jalan|Sekarang/,p.tag);await look(p,p,'ov-keluar',false);
  await p.evaluate(()=>location.hash='#/sesi/k7f2');await room('selesai');await p.waitForTimeout(100);await look(p,p,'rm-selesai0',false);
@@ -75,9 +75,18 @@ for(const v of ['A','B','C'].filter(x=>!only||x===only))for(const d of ['p','d']
  ok(new RegExp(`/${L}\\.html`).test(f.url()),sw.tag+' returns to the same variant: '+f.url());ok(!/Kenanga|nomor/.test(decodeURIComponent(f.url())),sw.tag+' no address or note in url');const b=await f.evaluate(()=>D.L.at(-1));ok(b.tutor==='anita'&&b.materi==='Fungsi kuadrat'&&b.d===0&&b.h===11&&b.mode==='Offline'&&b.alamat===A&&b.titip===N,sw.tag+' booking arrived whole '+JSON.stringify(b));await look(sw,f,'room');
  if(v==='C'&&d==='p')await f.locator('[data-sb=info]').click();await has(f,/Kenanga/,sw.tag+' address shown');await has(f,/soal nomor 4/,sw.tag+' note shown');if(v==='C'&&d==='p')await f.locator('#sh .x').click();
  await sw.locator('[data-t=jalan]').click();await sw.waitForTimeout(150);ok(await f.evaluate(()=>document.body.classList.contains('f-jalan')),sw.tag+' clock');await sw.locator('[data-t=selesai]').click();await sw.waitForTimeout(150);ok(await f.evaluate(()=>document.body.classList.contains('f-selesai')),sw.tag+' clock after');await f.goto(f.url().split('?')[0]+'?kasus=kosong#/sesi').catch(()=>{});await sw.close();
+ if(v==='D'){
+  await go('campur');const h1=()=>p.locator('.pst h1').innerText();ok(/Selesaikan pesananmu/.test(await h1()),p.tag+' unpaid first');await p.evaluate(()=>{D.L.find(b=>b.fase==='akan').fase='jalan';gambar()});ok(/lagi jalan/.test(await h1()),p.tag+' live before unpaid');await look(p,p,'ov-jalan-campur',false);
+  await go('besok');await has(p,/Sambil nunggu/,p.tag);await has(p,/Buka materinya/,p.tag);
+  await go('besok','sesi/k7f2');ok(await p.locator('.tbs [data-tab]').count()===3,p.tag+' three tabs');ok(await p.locator('.tbs i:not(.ttk)').innerText()==='1',p.tag+' chat count');ok(!await p.locator('.ttk').count(),p.tag+' no note dot yet');
+  const y=async s=>{const b=await vis(p,s).boundingBox();return b.y+b.height};const edge=d==='p'?739:768;ok(await y('#app [data-batal]')<edge,p.tag+' cancel visible without scrolling');ok(await y('.pnl .cta')<edge,`${p.tag} main action visible without scrolling ${await y('.pnl .cta')}`);
+  await tab('catatan');await p.locator('[data-cat]').fill('Bawa buku');ok(await p.locator('.ttk').count()===1,p.tag+' note dot');await tab('sesi');await has(p,/Bawa buku/,p.tag+' note quoted');await look(p,p,'rm-isi');await p.locator('.pnl [data-tab=catatan]').click();ok(await p.locator('[data-cat]').inputValue()==='Bawa buku',p.tag+' peek opens notes');await tab('sesi');await p.locator('.pnl [data-tab=chat]').click();await has(p,/Dari pesananmu/,p.tag);
+  await tab('sesi');await vis(p,'[data-intip]').click();ok(await vis(p,'[data-keluar]').isVisible(),p.tag+' leave always in view');await vis(p,'[data-keluar]').click();ok(await p.evaluate(()=>D.L[0].fase==='akan'&&!D.L[0].intip),p.tag+' early entry changes nothing');
+  await go('campur');await p.evaluate(()=>{const b=D.L.find(b=>b.fase==='tunda');b.fase='jalan';location.hash='#/sesi/'+b.id});await p.waitForTimeout(150);await look(p,p,'rm-jalan-foto');
+  await p.goto('about:blank');await p.evaluate(()=>window.name='');await p.goto(base+'../prototype-booking/d.html?tutor=bella&selesai=1');await p.getByText('Buka ruang sesi').click();await p.waitForURL(/prototype-sesi-saya\/d\.html/);await has(p,/Gerak lurus/,p.tag+' default variant');await look(p,p,'rm-default')}
  await p.close()}
 // switcher
-if(!only){const s=await make('d','switch');await s.goto(base+'index.html');await s.waitForTimeout(1500);await s.screenshot({path:path.join(out,'switch-board.png')});for(const x of ['B','C','A']){await s.locator('[data-s="1"]').click();ok(s.url().includes('variant='+x),'switch to '+x)}await s.keyboard.press('ArrowLeft');ok(s.url().includes('variant=C'),'arrow key');await s.locator('[data-w=desktop]').click();await s.locator('[data-p]').click();ok(s.url().includes('papan=0'),'board toggle');
+if(!only){const s=await make('d','switch');await s.goto(base+'index.html');await s.waitForTimeout(1500);await s.screenshot({path:path.join(out,'switch-board.png')});ok(s.url().includes('variant=D'),'D opens first');ok(!await s.locator('[data-p]').count(),'no board switch for D');for(const x of ['A','B','C','D']){await s.locator('[data-s="1"]').click();ok(s.url().includes('variant='+x),'switch to '+x)}await s.keyboard.press('ArrowLeft');ok(s.url().includes('variant=C'),'arrow key');await s.locator('[data-w=desktop]').click();await s.locator('[data-p]').click();ok(s.url().includes('papan=0'),'board toggle');
  for(const c of await s.locator('#bar option').evaluateAll(o=>o.map(x=>x.value))){await s.selectOption('#bar select',c);await s.waitForTimeout(250);ok(s.url().includes('case='+c),'case '+c);ok(await s.frames()[1].evaluate(()=>document.querySelector('#app').innerText.length>40),'case renders '+c)}
  await s.screenshot({path:path.join(out,'switch-desktop.png')});const m=await make('p','switch');await m.goto(base+'index.html');await m.waitForTimeout(500);ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'switcher phone overflow')}
 await br.close();console.log(`${n} checks, ${bad.length} problems`);bad.forEach(b=>console.log('-',b));process.exit(bad.length?1:0)})().catch(e=>{console.log('CRASH',e.message.slice(0,900),'\n',bad.join('\n'));process.exit(2)});
