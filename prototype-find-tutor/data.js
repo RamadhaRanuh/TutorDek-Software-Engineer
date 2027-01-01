@@ -106,7 +106,7 @@ const toast=m=>{const e=$('#toast');e.textContent=m;e.className='on';clearTimeou
 document.write('<div id="app"></div><dialog></dialog><div id="toast" role="status"></div>');
 addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
  if(c('a[href="#"]')){e.preventDefault();return toast('Di luar prototipe ini.')}
- if(b=c('[data-book]')){const[d,h]=b.dataset.at.split('-');return toast(`Lanjut ke /pesan?tutor=${b.dataset.book}&hari=2027-01-0${+d+2}&jam=${h}`)}
+ if(b=c('[data-book]')){const[d,h]=b.dataset.at.split('-');return location.href=`../prototype-booking/${S.bk||'d'}.html?`+new URLSearchParams({tutor:b.dataset.book,pilih:`${d}-${h}`,...(S.mapel&&S.jenjang?{jenjang:S.jenjang}:{}),...(S.cara?{cara:S.cara}:{}),...(S.kasus?{kasus:S.kasus}:{})})}
  if(b=c('[data-set]')){const k=b.dataset.set;S[k]=b.dataset.v;delete S.sel;return draw()}
  if(b=c('[data-clear]')){['q','mapel','jenjang','hari','waktu','cara','sel'].forEach(k=>delete S[k]);return draw()}
  if(b=c('[data-day]')){S.lihat=b.dataset.day;return draw()}
